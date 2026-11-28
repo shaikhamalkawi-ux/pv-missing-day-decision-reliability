@@ -1,0 +1,81 @@
+name: R66 integrated research companion and evidence verification
+on:
+  push:
+    branches: [source-inventory-pvdaq-20261128]
+    paths: ['.github/workflows/r66-companion-validation.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 03d381225951e5ab516465211eee09be2377f396
+      - run: |
+          mkdir -p result
+          cp experimental/PV_DecisionLab_R66_integrated.html result/index.html
+          cp experimental/PV_DecisionLab_advanced.html result/advanced-review.html
+          cp experimental/r66_recovery_benchmark.py result/
+          cp .github/workflows/r66-{moreeu,nist}-recovery-benchmark.yml .github/workflows/r66-eurac-transfer-gate.yml result/
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict')
+          const html=fs.readFileSync('result/index.html','utf8')
+          const stub={addEventListener(){},replaceChildren(){},textContent:'',value:'',checked:false};
+          const sandbox={document:{getElementById(){return Object.create(stub)},querySelectorAll(){return []},documentElement:{}},window:{},console};
+          vm.createContext(sandbox);vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],sandbox)
+          const {validate,solve,synthetic,csvRows,completedWithOrigin,reference,decision}=sandbox.window.PVFill
+          let checks=0,groups=0,focus=0,seed=6626
+          const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>12)%n}
+          const check=(v,msg)=>{assert.ok(v,msg);checks++}
+          const eq=(a,b)=>a.n*b.d===b.n*a.d
+          const lt=(a,b)=>a.n*b.d<b.n*a.d
+          const frac=(n,d)=>({n,d})
+          function oracle(A,U,Y,cn,cd,tn,td){
+            const J=A.length,a=A.reduce((x,y)=>x>y?x:y),all=Array.from({length:J},(_,i)=>i)
+            const fam=[]
+            for(let b=1;b<(1<<J);b++){
+              const I=all.filter(j=>b>>j&1),O=all.filter(j=>!(b>>j&1))
+              if(I.some(r=>{
+                const lim=[U[r]===null?null:frac(U[r],1n),...I.map(j=>U[j]===null?null:frac(U[j]*cd,cn))].filter(x=>x!==null)
+                const v=lim.length?lim.reduce((x,z)=>lt(x,z)?x:z):null
+                return v===null||(v.n>=a*v.d&&O.every(j=>cn*v.n>cd*A[j]*v.d))
+              }))fam.push(I)
+            }
+            return {groups:fam.length,rows:all.map(i=>{
+              let lo=null,hi=null
+              for(const T of fam){const p=T.filter(j=>j!==i),n=p.reduce((s,j)=>s+Y[j],0n);if(!p.length||!n)return {status:"HOLD"}
+                const x=frac(100n*Y[i]*BigInt(p.length),n)
+                if(lo===null||lt(x,lo))lo=x;if(hi===null||lt(hi,x))hi=x}
+              const status=hi.n*td<100n*tn*hi.d?"BELOW":lo.n*td>=100n*tn*lo.d?"NOT BELOW":"UNRESOLVED"
+              return {status,lo,hi}
+            })}
+          }
+          for(let m=0;m<1200;m++){
+            const J=2+rnd(8),A=Array.from({length:J},()=>BigInt(rnd(101))),U=A.map(a=>{const r=rnd(3);return r===0?null:r===1?a:a+BigInt(rnd(81))}),Y=A.map(()=>BigInt(rnd(121)))
+            const cs=['90','95','97.5'][m%3],ts=['90','95'][m%2],cn=cs==='90'?9n:cs==='95'?19n:39n,cd=cs==='90'?10n:cs==='95'?20n:40n,tn=ts==='90'?9n:19n,td=ts==='90'?10n:20n
+            const expected=oracle(A,U,Y,cn,cd,tn,td),r=reference(A,U,Y,cs,ts)
+            check(r.groups===expected.groups,'groups');groups+=r.groups
+            r.rows.forEach((x,i)=>{const e=expected.rows[i];check(x.status===e.status,'flag');if(x.status!=='HOLD'){check(eq(e.lo,frac(BigInt(x.lower.numerator),BigInt(x.lower.denominator))),'lower');check(eq(e.hi,frac(BigInt(x.upper.numerator),BigInt(x.upper.denominator))),'upper')}focus++})
+          }
+          const p=validate(synthetic()),r=solve(p,'peer',true),re=validate(completedWithOrigin(r))
+          check(r.estimated===3,'peer fill');check(re.raw.flat().filter(x=>x===null).length===3,'provenance roundtrip missing')
+          check(p.raw.every((row,i)=>row.every((v,j)=>v===re.raw[i][j])),'measured source unchanged')
+          for(const mode of ['mean','median','linear','auto'])check(validate(completedWithOrigin(solve(p,mode,true))).raw.flat().filter(x=>x===null).length===3,mode)
+          const qrows=[['date',...p.ids]]
+          for(let d=1;d<=31;d++)qrows.push(['2025-05-'+String(d).padStart(2,'0'),4,3.76,3.92])
+          const q=validate(csvRows(qrows))
+          check(decision(p,q,true,'95','95').state==='REVIEW_ONLY','consecutive comparison')
+          check(decision(p,q,false,'95','95').state==='HOLD','qualification')
+          assert.throws(()=>decision(p,p,true,'95','95'));checks++
+          check(html.includes('href="./advanced-review.html"'),'advanced mode link')
+          const qa={state:'PASS',checks,synthetic_interval_cases:1200,feasible_groups:groups,focus_checks:focus,provenance_roundtrip:true,consecutive_gate:true}
+          console.log(JSON.stringify(qa));fs.writeFileSync('result/QA.json',JSON.stringify(qa,null,2))
+          JS
+          (cd result && sha256sum * > /tmp/r66hashes && cp /tmp/r66hashes SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r66-tested-app-and-benchmark-source
+          path: result/
+          retention-days: 30
