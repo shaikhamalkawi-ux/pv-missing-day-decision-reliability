@@ -1,0 +1,26 @@
+name: R65 immutable source export
+on:
+  push:
+    branches: [source-inventory-pvdaq-20261128]
+    paths: ['.github/workflows/r65-code-evidence-export.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 52640c8fb0c822d92833ffbfd8b23af637ad5277
+      - run: |
+          mkdir -p export/experimental export/workflows
+          cp experimental/r64_downstream_reference_audit.py experimental/r64b_nonempty_reference_certificate.py experimental/r64b_exact_certificate_audit.js experimental/r65_exact_reference_envelope.py experimental/R64_R64B_ENGINEERING_UTILITY_REPORT.md export/experimental/
+          cp .github/workflows/r64-{moreeu,nist}-downstream-reference.yml .github/workflows/r64b-{moreeu,nist}-nonempty-reference.yml .github/workflows/r65-{moreeu,nist}-exact-reference.yml export/workflows/
+          node export/experimental/r64b_exact_certificate_audit.js > export/R64B_EXACT_AUDIT.json
+          (cd export && find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/R65_SHA256SUMS && cp /tmp/R65_SHA256SUMS SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r65-source-evidence
+          path: export/
+          retention-days: 30
