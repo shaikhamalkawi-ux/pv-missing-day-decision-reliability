@@ -1,0 +1,28 @@
+{
+  "source_git_blob": "5611277efdd581bb839ec380239846a43ebe0ba7",
+  "source_sha256": "3d766780a4b0f43b4a108f7dd0a772f52ccfb98471d5154f81d94dafbeb53b10",
+  "admitted_months": 79,
+  "source_months": 97,
+  "gaps": 15106,
+  "grid_states": 2765,
+  "boundary_and_midpoint_checks": 825,
+  "bands": 275,
+  "invisible": 175,
+  "months_with_invisible": 63,
+  "median_invisible_width_pp": 0.4085844091660963,
+  "ge_0_5_pp": 69,
+  "ge_1_pp": 16,
+  "mean_invisible_span_pp_per_month": 1.141720896799911,
+  "grid_q_5_L_3": 45,
+  "historical_match": true,
+  "historical_expected": {
+    "bands": 275,
+    "invisible": 175,
+    "months_with_invisible": 63,
+    "ge_0_5_pp": 69,
+    "ge_1_pp": 16,
+    "grid_q_5_L_3": 45,
+    "grid_states": 2765
+  },
+  "scope": "Exact source-decimal replay of existing common-gap membership sensitivity only; no new site, no downstream flag revalidation, no physical guarantee."
+}
