@@ -1,0 +1,35 @@
+name: R69R1 verified margin witness export
+on:
+  push:
+    branches: [source-inventory-pvdaq-20261128]
+    paths: ['.github/workflows/r69r1-margin-export.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: r69r1-margin-witnesses
+          path: evidence
+          github-token: ${{ github.token }}
+          repository: shaikhamalkawi-ux/pv-missing-day-decision-reliability
+          run-id: 46201624532
+      - run: |
+          cd evidence
+          sha256sum -c SHA256SUMS.txt
+          python - <<'PY'
+          import base64,hashlib,json
+          from pathlib import Path
+          q=json.loads(Path('MORE_EU_margin_QA.json').read_text())
+          assert q['historical_match'] and q['bands']==275 and q['invisible']==175
+          for name in ('MORE_EU_exact_margin_witnesses.csv','MORE_EU_margin_grid_states.csv','MORE_EU_margin_QA.json'):
+              b=Path(name).read_bytes()
+              e=base64.b64encode(b).decode()
+              print('R69R1_EXPORT_META',json.dumps({'name':name,'length':len(b),'sha256':hashlib.sha256(b).hexdigest(),'chunks':(len(e)+2999)//3000}))
+              for i in range(0,len(e),3000):
+                  print('R69R1_EXPORT_CHUNK',json.dumps({'name':name,'index':i//3000,'value':e[i:i+3000]}))
+          PY
