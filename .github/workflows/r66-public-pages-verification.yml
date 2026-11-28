@@ -1,0 +1,36 @@
+name: R66 public research companion verification
+on:
+  push:
+    branches: [source-inventory-pvdaq-20261128]
+    paths: ['.github/workflows/r66-public-pages-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          mkdir -p result
+          base=https://raw.githubusercontent.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/25f68972b265314803b0a8961734ba6a52821e75
+          url=https://shaikhamalkawi-ux.github.io/pv-missing-day-decision-reliability
+          for file in index.html advanced-review.html PV_DecisionLab_Example.csv; do
+            curl -fsSL "$base/$file" -o "result/$file"
+          done
+          for attempt in $(seq 1 20); do
+            mkdir -p live
+            if curl -fsSL --max-time 10 "$url/?v=25f68972-$attempt" -o live/index.html && curl -fsSL --max-time 10 "$url/advanced-review.html?v=25f68972-$attempt" -o live/advanced-review.html && curl -fsSL --max-time 10 "$url/PV_DecisionLab_Example.csv?v=25f68972-$attempt" -o live/PV_DecisionLab_Example.csv && diff -q result/index.html live/index.html && diff -q result/advanced-review.html live/advanced-review.html && diff -q result/PV_DecisionLab_Example.csv live/PV_DecisionLab_Example.csv; then
+              echo LIVE_MATCH_PASS
+              break
+            fi
+            sleep 4
+          done
+          for file in index.html advanced-review.html PV_DecisionLab_Example.csv; do
+            cmp "result/$file" "live/$file"
+          done
+          (cd result && sha256sum index.html advanced-review.html PV_DecisionLab_Example.csv > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r66-public-verified
+          path: result/
+          retention-days: 30
