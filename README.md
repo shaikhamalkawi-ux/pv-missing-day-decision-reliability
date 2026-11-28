@@ -2,6 +2,8 @@
 
 ## PV DecisionLab — current research companion
 
+**[R67 research companion — code, derived results and verification](release/r67-research-companion/README.md)**. The manuscript remains under author review; the locked R66 scientific results are unchanged.
+
 **[Open PV DecisionLab directly in your browser](https://shaikhamalkawi-ux.github.io/pv-missing-day-decision-reliability/)** — free, no login or installation. The validated R66 research companion includes CSV filling, measured/estimated provenance, exact two-period decision certificates, a retrieval-priority heuristic and a linked advanced precision calculator. The reference-selection protocol is conditional, not a fault diagnosis. The current manuscript is undergoing author review; no journal acceptance or archival DOI is asserted.
 
 - [Immutable tested application source](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/tree/25f68972b265314803b0a8961734ba6a52821e75)
