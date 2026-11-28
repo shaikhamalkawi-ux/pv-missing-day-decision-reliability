@@ -1,10 +1,22 @@
 # PV Missing-Day Decision Reliability
 
+## PV DecisionLab — current research companion
+
+**[Open PV DecisionLab directly in your browser](https://shaikhamalkawi-ux.github.io/pv-missing-day-decision-reliability/)** — free, no login or installation. The validated R66 research companion includes CSV filling, measured/estimated provenance, exact two-period decision certificates, a retrieval-priority heuristic and a linked advanced precision calculator. The reference-selection protocol is conditional, not a fault diagnosis. The current manuscript is undergoing author review; no journal acceptance or archival DOI is asserted.
+
+- [Immutable tested application source](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/tree/25f68972b265314803b0a8961734ba6a52821e75)
+- [Source-pinned R66 comparison code](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/blob/515b86ab7ddbe14cb857b9ee5fda318fe13ea14d/experimental/r66_recovery_benchmark.py)
+- [MORE-EU replay](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/actions/runs/46182399393) · [NIST replay](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/actions/runs/46182402981) · [EURAC replay](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/actions/runs/46182724421)
+- [Application arithmetic and provenance verification](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/actions/runs/46182921487) · [Public deployment verification](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/actions/runs/46183131840)
+
+The manuscript PDF archived below is a **historical R55-EP2 author-review snapshot**, not the current R66/R67 decision-certificate paper. Earlier files remain unchanged for provenance. The revised manuscript and companion evidence are supplied to the authors for approval.
+
+
 This is the public repository supporting the author-review manuscript **When Missing Monitoring Days Change Photovoltaic Screening Shortlists: A Four-Source Retrospective Audit** (22 November 2026). It studies whether a declared near-best-yield comparison shortlist changes when common consecutive days are removed from qualified complete monitoring months. The tested retrospective shortlist is **not** a fault detector, maintenance queue, operational alarm or guarantee about actual missing-data periods.
 
-## Current manuscript, figures and data-access guide
+## Historical manuscript, figures and data-access guide
 
-**[Current author-review snapshot: R55-EP2](release/2026-11-22-r55-ep2/README_RELEASE.md)**
+**[Historical author-review snapshot: R55-EP2](release/2026-11-22-r55-ep2/README_RELEASE.md)**
 
 - [Main manuscript (PDF)](release/2026-11-22-r55-ep2/paper/main.pdf)
 - [Supplementary Material (PDF)](release/2026-11-22-r55-ep2/paper/supplement.pdf)
@@ -15,17 +27,17 @@ This is the public repository supporting the author-review manuscript **When Mis
 - [Runnable complete-month shortlist script and synthetic tests](release/2026-11-22-r55-ep2/code/)
 - [Integrity verifier and manifest](release/2026-11-22-r55-ep2/verify_snapshot.py)
 
-The latest manuscript uses four non-pooled sources: PROPRE.MA, EURAC, MORE-EU and a retrospective HKUST Library subset. The separate conditional NREL PVDAQ test evaluates a frozen review cutoff on another site. The manuscript and its supplement explain the scope and limitations; source-specific records are not exchangeable.
+The archived R55-EP2 manuscript uses four non-pooled sources: PROPRE.MA, EURAC, MORE-EU and a retrospective HKUST Library subset. The separate conditional NREL PVDAQ test evaluates a frozen review cutoff on another site. The manuscript and its supplement explain the scope and limitations; source-specific records are not exchangeable.
 
 ## Scientific snapshots and historical branches
 
-The older root `paper/`, `code/`, `results/` and `figures/` retain the **original three-source R25 public reproduction**, not the current four-source author-review paper. They remain in place for scientific provenance. Additional public source-pinned investigations were published on historical branches, including:
+The older root `paper/`, `code/`, `results/` and `figures/` retain the **original three-source R25 public reproduction**, not the archived four-source R55-EP2 author-review paper. They remain in place for scientific provenance. Additional public source-pinned investigations were published on historical branches, including:
 
 - [`r42-moreeu-candidate-count-rateonly-audit`](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/tree/r42-moreeu-candidate-count-rateonly-audit)
 - [`r43-moreeu-retained-margin-timeholdout`](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/tree/r43-moreeu-retained-margin-timeholdout)
 - [`r44-pvdaq2107-external-source-eligibility`](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/tree/r44-pvdaq2107-external-source-eligibility)
 
-These source-specific branches are *not* identical to a single end-to-end raw-data replay of the current four-source paper. The old R25 root workflow continues to reproduce its own locked results.
+These source-specific branches are *not* identical to a single end-to-end raw-data replay of the archived four-source paper. The old R25 root workflow continues to reproduce its own locked results.
 
 ## Public reproduction and data restrictions
 
