@@ -1,0 +1,62 @@
+name: R66 EURAC qualified-period transfer gate (RESEARCH ONLY)
+on:
+  push:
+    branches: [source-inventory-pvdaq-20261128]
+    paths: ['.github/workflows/r66-eurac-transfer-gate.yml']
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9cfd1675853beaa854461fd4069bac6612dec66c
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet numpy pandas scipy
+      - name: Reproduce original source qualification and only score admitted consecutive months
+        run: |
+          mkdir -p result work private
+          curl -fsSL --retry 2 --max-time 300 'https://zenodo.org/records/18316996/files/EURAC.rar?download=1' -o EURAC.rar
+          echo '2a943acd9f7c52702cdfdc33cd320a70  EURAC.rar' | md5sum -c -
+          python code/r19_eurac/00_extract_eurac_libarchive.py EURAC.rar work
+          sed '/^def sl(/,$d' code/r19_eurac/01_r19_primary.py > private/intake.py
+          python private/intake.py work private EURAC.rar
+          for pair in '9c3927d69689ed5d1ca7b83d401f7c09daf44340 r64b_nonempty_reference_certificate' 'ac3f3500479e23c7300f65828eabbc3db38770b5 r65_exact_reference_envelope' '515b86ab7ddbe14cb857b9ee5fda318fe13ea14d r66_recovery_benchmark'; do
+            set -- $pair
+            curl -fsSL "https://raw.githubusercontent.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/$1/experimental/$2.py" -o "experimental/$2.py"
+          done
+          PYTHONPATH=experimental python - <<'PY'
+          import json, calendar, pathlib
+          import numpy as np, pandas as pd
+          import r66_recovery_benchmark as r
+          d=pd.read_csv('private/R19_DAILY_COMMON_SUPPORT_PRIVATE.csv')
+          m=pd.read_csv('private/R19_MONTH_SUPPORT.csv')
+          ids=['Trina','Sunpower','Sanyo','Wurth']
+          original=m[m.complete_admitted==True].month.astype(str).tolist()
+          assert len(original)==7
+          admitted=[];excluded=[]
+          for mo in original:
+              x=d[d.month==mo].sort_values('date')
+              y,mm=map(int,mo.split('-'));n=calendar.monthrange(y,mm)[1]
+              v=x[[s+'_specific_yield_h' for s in ids]].to_numpy(float)
+              dates=pd.to_datetime(x.date).dt.day.tolist()
+              if len(x)!=n or dates!=list(range(1,n+1)) or not np.isfinite(v).all() or (v<0).any() or v.sum(0).max()<=0:
+                  excluded.append({'month':mo,'rows':len(x),'negative_entries':int((v<0).sum()),'nonfinite':int((~np.isfinite(v)).sum())});continue
+              admitted.append((mo,v))
+          pairs=[(mo,r.nextmonth(mo)) for mo,v in admitted if r.nextmonth(mo) in dict(admitted)]
+          gate={'original_complete_months':original,'qualified_nonnegative_calendar_months':[mo for mo,v in admitted],'excluded':excluded,'pairs':pairs,'status':'PASS_TRANSFER_PILOT' if pairs else 'HOLD_NO_ADJACENT_PAIR','scope':'previously examined EURAC source; new downstream endpoint only; common irradiance support 95%; not physically equivalent systems or fresh external confirmation'}
+          pathlib.Path('result/eurac_gate.json').write_text(json.dumps(gate,indent=2))
+          print('EURAC_GATE',json.dumps(gate),flush=True)
+          if pairs:
+              res=r.evaluate(admitted,ids,'EURAC DC common-support yield pilot')
+              pathlib.Path('result/eurac_r66.json').write_text(json.dumps(res,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r66-eurac-source-gate
+          path: result/
+          retention-days: 30
