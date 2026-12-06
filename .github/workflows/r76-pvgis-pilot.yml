@@ -1,0 +1,29 @@
+name: R76 PVGIS simulation pilot (isolated research branch)
+on:
+  push:
+    branches: [r76-pvgis-simulation-pilot]
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      R76_OUTPUT: r76-output
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install 'pandas==2.2.3' 'requests==2.32.5'
+      - name: Execute frozen PVGIS protocol
+        run: python research/r76-pvgis/run_cloud.py
+      - name: Preserve simulation evidence or failure logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r76-pvgis-simulation-evidence
+          path: r76-output/
+          retention-days: 14
+          if-no-files-found: warn
