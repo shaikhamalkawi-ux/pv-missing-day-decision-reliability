@@ -1,4 +1,22 @@
-# PV Missing-Day Decision Reliability
+# PV DecisionLab — decision-driven photovoltaic monitoring
+
+**Current research companion: R75 (author review, not journal acceptance).**
+
+Research title: *Decision-Driven Photovoltaic Monitoring under Missing Data: Exact Performance-Review Certificates and Targeted Recovery*.
+
+- **[Open PV DecisionLab — free browser application](https://shaikhamalkawi-ux.github.io/pv-missing-day-decision-reliability/)**. Select **Load two-month example**, then **Fill & analyze**. The application has Arabic/English modes, synthetic CSV inputs and downloadable decision reports.
+- **[R75 public research companion: code, quick start and data-access register](release/r75-public-companion/README.md)**. Exact two-period Python certificate, scalable event sweep, synthetic test CSV and ATAMOS portable replay code. The full private author-review data and evidence package is not mirrored.
+- [Public application source at the verified deployment commit](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/tree/25f68972b265314803b0a8961734ba6a52821e75).
+- [Data access and permissions](release/r75-public-companion/SOURCE_ACCESS.md). Raw third-party records remain with source holders.
+
+The certificate establishes invariance only under the declared admissible completion model. The public browser demonstration is not the full R75 empirical pipeline, a validated fault detector, or a commercial deployment. The current manuscript remains under author review.
+
+---
+
+## Historical releases (preserved for provenance)
+
+The following historical repository notes describe R69R1, R67, R55 and R25, not the current R75 manuscript.
+
 
 ## PV DecisionLab — current research companion
 

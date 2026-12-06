@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "synthetic_cases": 1200,
+  "proposed_subsets": 80256,
+  "feasible_subsets": 10153,
+  "focus_parity": 5939,
+  "endpoint_flag_parity": 5939,
+  "nested_and_truth_focus_checks": 5939,
+  "issued": 765,
+  "held": 3116,
+  "explicit_boundary_fixtures": 5
+}

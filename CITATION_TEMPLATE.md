@@ -1,3 +1,17 @@
+# Citation guidance — current R75 author-review research
+
+*Decision-Driven Photovoltaic Monitoring under Missing Data: Exact Performance-Review Certificates and Targeted Recovery*.
+
+Public companion: https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/tree/main/release/r75-public-companion
+
+Application: https://shaikhamalkawi-ux.github.io/pv-missing-day-decision-reliability/
+
+Use a commit-specific repository URL when citing code. No journal acceptance or repository DOI is claimed. Author metadata require confirmation before final bibliographic citation.
+
+---
+
+## Historical citation record
+
 # Citation
 
 Current author-review research title:

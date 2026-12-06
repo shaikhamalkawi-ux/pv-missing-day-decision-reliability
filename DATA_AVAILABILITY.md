@@ -1,3 +1,11 @@
+# R75 — source and code availability
+
+See the [current R75 source access and reuse register](release/r75-public-companion/SOURCE_ACCESS.md) and [public research companion](release/r75-public-companion/README.md). [Open PV DecisionLab](https://shaikhamalkawi-ux.github.io/pv-missing-day-decision-reliability/). The public R75 release includes original mathematical and replay code and synthetic inputs; no newly redistributed third-party measurements or restricted empirical tables. Full private author-review evidence and source rights remain gated.
+
+---
+
+## Historical R55-EP2 data availability record
+
 # Data and code availability — updated 22 November 2026
 
 **Current author-review snapshot:** https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/tree/main/release/2026-11-22-r55-ep2

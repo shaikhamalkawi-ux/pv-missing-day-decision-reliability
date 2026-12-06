@@ -1,0 +1,12 @@
+{
+  "code/r75/atamos_member_sha256.csv": "bce39237a48a192eb57fc6ad6a91f3764629ae01b5d27794faed45c64530a35c",
+  "code/r75/atamos_replay_public.py": "bbc90ea15f6248864c6cc093dfde2b2e94d56eda0c68043a6234a0a1bd35a771",
+  "code/r75/demo.py": "9d7667ef87c880315dca45051309592c82987c3963e6b4ff70ba97e2533f3ea6",
+  "code/r75/dual.py": "5f833dc9348d75b3b5abcfcf1a8af35093bd1e9f2443906ef37e2b14bc5e8ea4",
+  "code/r75/r66_sweep.py": "60b18ca7dade4c9218935656a241c5ef8b220981b0680703c54e5954a3213df9",
+  "code/r75/requirements-atamos.txt": "7c3194b101c68d4c524948fd09ec3dff5e7ecf54f11e8ccc23440ff932a604e7",
+  "code/r75/synthetic_intervals.csv": "f1f77295831da2f26ce8703e088c20d2a7a0218b6183f2070aa21e5920ca54a1",
+  "code/r75/synthetic_qa.json": "3363b9c8eb4cc026c256ec8c240a7999eae097845e77a0ef5e387198fe9725df",
+  "release/r75-public-companion/README.md": "b6ac431962b5ad031ed32b6f78029a5a05afe081234bdd99c7e514b5ff933380",
+  "release/r75-public-companion/SOURCE_ACCESS.md": "362f50cabd835519a8c913e923d2a7f8e47e0d349d6431300cf1b803f384d0be"
+}
