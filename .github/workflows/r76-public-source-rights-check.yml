@@ -1,0 +1,20 @@
+name: Public source metadata check
+on:
+  push:
+    branches: [r76-public-source-rights-check]
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve official dataset metadata
+        run: python3 research/source-rights/check_public_metadata.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-source-rights-metadata
+          path: PUBLIC_SOURCE_RIGHTS_METADATA.json
+          if-no-files-found: error
