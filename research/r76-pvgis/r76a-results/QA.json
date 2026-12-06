@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "counts": {
+    "source_manifest": 20,
+    "hourly": 140160,
+    "daily": 5840,
+    "masks": 39744,
+    "cert_truth_checks": 635904,
+    "monotonic_checks": 158976,
+    "sweep_focus_parity": 70656,
+    "admissible_point_checks": 488949,
+    "baseline_fields": 4140
+  },
+  "design_cells": 12,
+  "month_certificate_rows": 1104,
+  "month_point_rows": 2484,
+  "matched_point_rows": 2484,
+  "baseline_rows": 414,
+  "scope": "Same previously inspected simulated cohorts; not field validation."
+}
