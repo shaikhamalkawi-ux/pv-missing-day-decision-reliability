@@ -1,0 +1,5 @@
+"array","status","lower_percent_approx","upper_percent_approx","lower_numerator","lower_denominator","upper_numerator","upper_denominator","reference_threshold_percent","review_threshold_percent","synthetic"
+"A","NOT BELOW","95.2381","142.8571","10000000000","105000000","10000000000","70000000","95","95","true"
+"B","BELOW","66.6667","70.0000","7000000000","105000000","7000000000","100000000","95","95","true"
+"C","BELOW","76.1905","94.1176","8000000000","105000000","16000000000","170000000","95","95","true"
+"D","HOLD","","","","","","","95","95","true"

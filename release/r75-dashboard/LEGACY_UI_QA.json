@@ -1,0 +1,16 @@
+{
+  "state": "PASS",
+  "checks": [
+    "two-month example and exact flags",
+    "annotated completed CSV",
+    "reimport retains missing estimates",
+    "decision JSON",
+    "qualification and stale state",
+    "Arabic UI",
+    "mobile view",
+    "advanced calculator and exact certificate",
+    "advanced measured-record precision"
+  ],
+  "page_errors": [],
+  "external_requests": []
+}

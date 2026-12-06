@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "html_sha256": "ddd4aa36fa5ef5e8681f1deb2fcc33d2fdcc1b5067d56772fbf841617e223fdc",
+  "dashboard_checks": [
+    "automatic labeled sample",
+    "KPI and chart derived from exact result",
+    "synthetic before/after and monotone fixed flags",
+    "threshold matrix",
+    "sensitivity parity against fresh exact solves",
+    "JSON export includes audit trail",
+    "CSV exact numerator denominator export",
+    "printable report generated",
+    "CSV import never grants qualification",
+    "clear sample for own data",
+    "reject invalid CSV schema",
+    "quoted CSV and spreadsheet formula guard",
+    "Arabic mobile layout without horizontal page overflow"
+  ],
+  "threshold_status_parity": 3684,
+  "page_errors": [],
+  "external_requests": [],
+  "scope": "UI, synthetic input and exact arithmetic parity only; not field validation"
+}

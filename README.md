@@ -1,5 +1,10 @@
 # PV DecisionLab — decision-driven photovoltaic monitoring
 
+## R75 interactive decision dashboard (current interface)
+
+**[Open PV DecisionLab dashboard](https://shaikhamalkawi-ux.github.io/pv-missing-day-decision-reliability/two-period.html)** — bilingual browser-only interval review, automatic synthetic example, exact decision-status summary, performance-index envelopes, review-threshold sensitivity, before/after evidence illustration, CSV import, JSON/CSV export, and printable PDF report. [Dashboard code, synthetic examples and verification](release/r75-dashboard/README.md). The original exact arithmetic engine is unchanged; Python remains the scientific reproduction implementation. The [daily CSV workspace](https://shaikhamalkawi-ux.github.io/pv-missing-day-decision-reliability/) remains available. The sample is synthetic, not a field trial.
+
+
 **Current research companion: R75 (author review, not journal acceptance).**
 
 Research title: *Decision-Driven Photovoltaic Monitoring under Missing Data: Exact Performance-Review Certificates and Targeted Recovery*.
