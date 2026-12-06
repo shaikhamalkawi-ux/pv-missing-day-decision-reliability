@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "html_sha256": "d130df50773ce75efedb82b78653d1fb07156e2cea39929b50fa6d56162ffc19",
+  "synthetic_cases": 1206,
+  "group_count_parity": 1206,
+  "focus_status_parity": 6018,
+  "exact_endpoint_parity": 6290,
+  "independent_python_sweep_and_pivot": true,
+  "browser_checks": [
+    "synthetic example initial",
+    "known synthetic total resolves C",
+    "JSON exact export",
+    "qualification invalidated on edit",
+    "reject inverted interval",
+    "Arabic display",
+    "mobile responsive",
+    "add/remove candidates"
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "public_http_verified": false
+}

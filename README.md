@@ -13,6 +13,10 @@ The certificate establishes invariance only under the declared admissible comple
 
 ---
 
+## New: both-period interval certificate in HTML
+
+**[Open the R75 two-period example](https://shaikhamalkawi-ux.github.io/pv-missing-day-decision-reliability/two-period.html)** — browser-only exact certificate when both months are incomplete. [Code, synthetic example and local verification](release/r75-html-two-period/README.md). Python remains the scientific reproduction and test implementation. The existing daily CSV application is unchanged except for a navigation link.
+
 ## Historical releases (preserved for provenance)
 
 The following historical repository notes describe R69R1, R67, R55 and R25, not the current R75 manuscript.

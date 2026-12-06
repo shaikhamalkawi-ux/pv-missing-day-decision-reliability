@@ -1,0 +1,84 @@
+{
+  "schema": "pv-decisionlab-two-period-v1",
+  "synthetic": true,
+  "referenceThresholdPercent": "95",
+  "reviewThresholdPercent": "95",
+  "intervals": [
+    [
+      "A",
+      "100",
+      "100",
+      "100",
+      "100"
+    ],
+    [
+      "B",
+      "96",
+      "96",
+      "70",
+      "70"
+    ],
+    [
+      "C",
+      "92",
+      "92",
+      "80",
+      "80"
+    ],
+    [
+      "D",
+      "0",
+      "",
+      "100",
+      "105"
+    ]
+  ],
+  "certificate": {
+    "groups": 4,
+    "rows": [
+      {
+        "id": "A",
+        "status": "NOT BELOW",
+        "lower": {
+          "numerator": "10000000000",
+          "denominator": "105000000"
+        },
+        "upper": {
+          "numerator": "10000000000",
+          "denominator": "70000000"
+        }
+      },
+      {
+        "id": "B",
+        "status": "BELOW",
+        "lower": {
+          "numerator": "7000000000",
+          "denominator": "105000000"
+        },
+        "upper": {
+          "numerator": "7000000000",
+          "denominator": "100000000"
+        }
+      },
+      {
+        "id": "C",
+        "status": "BELOW",
+        "lower": {
+          "numerator": "8000000000",
+          "denominator": "105000000"
+        },
+        "upper": {
+          "numerator": "16000000000",
+          "denominator": "170000000"
+        }
+      },
+      {
+        "id": "D",
+        "status": "HOLD",
+        "lower": null,
+        "upper": null
+      }
+    ]
+  },
+  "scope": "Independent nonnegative comparable intervals; relative review, not fault diagnosis."
+}
