@@ -1,3 +1,7 @@
+## Updated research software — Ghassan Malkawi
+
+[Ghassan_Malkawi: PV DecisionLab software companion](code/Ghassan_Malkawi/README.md) — exact decision certificates, one- and two-total recovery planning, bounded-reading-error Python tools, scalar maximin queries, independent synthetic verification, and a downloadable standalone HTML interface. Code and synthetic examples only; the existing releases and source-access restrictions remain unchanged.
+
 # PV DecisionLab — decision-driven photovoltaic monitoring
 
 ## R75 interactive decision dashboard (current interface)
