@@ -1,15 +1,17 @@
 ## Updated research software — Ghassan Malkawi
 
-[Ghassan_Malkawi: PV DecisionLab software companion](code/Ghassan_Malkawi/README.md) — exact decision certificates, one- and two-total recovery planning, bounded-reading-error Python tools, scalar maximin queries, independent synthetic verification, and a downloadable standalone HTML interface. Code and synthetic examples only; the existing releases and source-access restrictions remain unchanged.
+**[Ghassan_Malkawi: PV DecisionLab software companion](code/Ghassan_Malkawi/README.md)** — the current English-only standalone HTML and Python research companion aligned with the R108-EP1 mathematical model. Download [index.html](code/Ghassan_Malkawi/index.html) via GitHub's raw/download control, then open the file locally. [Excel example](code/Ghassan_Malkawi/PV_Example.xlsx) · [Recovery example](code/Ghassan_Malkawi/PV_Recovery_Example.xlsx) · [One-bit example](code/Ghassan_Malkawi/PV_Query_Example.xlsx) · [Blank template](code/Ghassan_Malkawi/PV_Blank_Template.xlsx).
+
+The companion includes exact certificates, before/after replay, one- and two-total planning, bounded measurement-error planning, cumulative-counter enclosure, one-sided evidence and scalar maximin queries, independent verification and synthetic regressions. [R76A modeled sensitivity branch](https://github.com/shaikhamalkawi-ux/pv-missing-day-decision-reliability/tree/1882c53123bf345288b3b684c5bc731f527471b7/research/r76-pvgis) is retained separately. Code and synthetic examples only; the private manuscript, empirical data and source-access restrictions are unchanged.
 
 # PV DecisionLab — decision-driven photovoltaic monitoring
 
-## R75 interactive decision dashboard (current interface)
+## R75 interactive decision dashboard (historical interface, preserved)
 
 **[Open PV DecisionLab dashboard](https://shaikhamalkawi-ux.github.io/pv-missing-day-decision-reliability/two-period.html)** — bilingual browser-only interval review, automatic synthetic example, exact decision-status summary, performance-index envelopes, review-threshold sensitivity, before/after evidence illustration, CSV import, JSON/CSV export, and printable PDF report. [Dashboard code, synthetic examples and verification](release/r75-dashboard/README.md). The original exact arithmetic engine is unchanged; Python remains the scientific reproduction implementation. The [daily CSV workspace](https://shaikhamalkawi-ux.github.io/pv-missing-day-decision-reliability/) remains available. The sample is synthetic, not a field trial.
 
 
-**Current research companion: R75 (author review, not journal acceptance).**
+**Historical R75 research companion (author review, not journal acceptance).**
 
 Research title: *Decision-Driven Photovoltaic Monitoring under Missing Data: Exact Performance-Review Certificates and Targeted Recovery*.
 

@@ -1,0 +1,186 @@
+{
+  "schema": "R82-all-system-review-1.0",
+  "origin": "SYNTHETIC reciprocal-peer example; hypothetical narrowed domain",
+  "reference_month": "2025-01",
+  "evaluation_month": "2025-02",
+  "thresholds": {
+    "membership": "19/20",
+    "decision": "19/20"
+  },
+  "confirmation": true,
+  "inputs": [
+    {
+      "System": "A",
+      "DC_kWp": "1",
+      "Reference_lower_kWh": "100",
+      "Reference_upper_kWh": "100",
+      "Evaluation_lower_kWh": "100",
+      "Evaluation_upper_kWh": "100",
+      "Reference_month": "2025-01",
+      "Evaluation_month": "2025-02",
+      "Source": "SYNTHETIC reciprocal-peer example",
+      "Qualified": "YES"
+    },
+    {
+      "System": "B",
+      "DC_kWp": "1",
+      "Reference_lower_kWh": "100",
+      "Reference_upper_kWh": "100",
+      "Evaluation_lower_kWh": "100",
+      "Evaluation_upper_kWh": "100",
+      "Reference_month": "2025-01",
+      "Evaluation_month": "2025-02",
+      "Source": "SYNTHETIC reciprocal-peer example",
+      "Qualified": "YES"
+    },
+    {
+      "System": "C",
+      "DC_kWp": "1",
+      "Reference_lower_kWh": "90",
+      "Reference_upper_kWh": "90",
+      "Evaluation_lower_kWh": "90",
+      "Evaluation_upper_kWh": "",
+      "Reference_month": "2025-01",
+      "Evaluation_month": "2025-02",
+      "Source": "SYNTHETIC reciprocal-peer example",
+      "Qualified": "YES"
+    }
+  ],
+  "feasible_group_masks": [
+    3
+  ],
+  "results": [
+    {
+      "focus": "A",
+      "status": "NOT_BELOW",
+      "reason": null,
+      "hold_witness": null,
+      "peer_min_exact": [
+        "100",
+        "1"
+      ],
+      "peer_max_exact": [
+        "100",
+        "1"
+      ],
+      "review_bounds": {
+        "lower_percent": "100.0000",
+        "upper_percent": "100.0000",
+        "exact_lower_percent": [
+          "100",
+          "1"
+        ],
+        "exact_upper_percent": [
+          "100",
+          "1"
+        ]
+      },
+      "sufficient_focus_targets": {
+        "below_strict_upper_kWh": [
+          "95",
+          "1"
+        ],
+        "not_below_inclusive_lower_kWh": [
+          "95",
+          "1"
+        ],
+        "below_display": "95.0000",
+        "not_below_display": "95.0000"
+      },
+      "point_comparator": null,
+      "next_actions": [
+        "Close this threshold review for the admitted domain; no inference about physical health."
+      ]
+    },
+    {
+      "focus": "B",
+      "status": "NOT_BELOW",
+      "reason": null,
+      "hold_witness": null,
+      "peer_min_exact": [
+        "100",
+        "1"
+      ],
+      "peer_max_exact": [
+        "100",
+        "1"
+      ],
+      "review_bounds": {
+        "lower_percent": "100.0000",
+        "upper_percent": "100.0000",
+        "exact_lower_percent": [
+          "100",
+          "1"
+        ],
+        "exact_upper_percent": [
+          "100",
+          "1"
+        ]
+      },
+      "sufficient_focus_targets": {
+        "below_strict_upper_kWh": [
+          "95",
+          "1"
+        ],
+        "not_below_inclusive_lower_kWh": [
+          "95",
+          "1"
+        ],
+        "below_display": "95.0000",
+        "not_below_display": "95.0000"
+      },
+      "point_comparator": null,
+      "next_actions": [
+        "Close this threshold review for the admitted domain; no inference about physical health."
+      ]
+    },
+    {
+      "focus": "C",
+      "status": "UNRESOLVED",
+      "reason": null,
+      "hold_witness": null,
+      "peer_min_exact": [
+        "100",
+        "1"
+      ],
+      "peer_max_exact": [
+        "100",
+        "1"
+      ],
+      "review_bounds": {
+        "lower_percent": "90.0000",
+        "upper_percent": "∞",
+        "exact_lower_percent": [
+          "90",
+          "1"
+        ],
+        "exact_upper_percent": null
+      },
+      "sufficient_focus_targets": {
+        "below_strict_upper_kWh": [
+          "95",
+          "1"
+        ],
+        "not_below_inclusive_lower_kWh": [
+          "95",
+          "1"
+        ],
+        "below_display": "95.0000",
+        "not_below_display": "95.0000"
+      },
+      "point_comparator": null,
+      "next_actions": [
+        "With peer bounds unchanged, a qualified focus evaluation upper bound strictly below 95.0000 kWh is sufficient for BELOW (display rounded; use the exact rational threshold in the JSON).",
+        "With peer bounds unchanged, a qualified focus lower bound at or above 95.0000 kWh is sufficient for NOT BELOW (display rounded; exact rational threshold in JSON).",
+        "Retrieve supported counter endpoints or justified interval bounds for the focus and uncertain peers. Never invent a missing-day allocation. Re-run the same gate."
+      ]
+    }
+  ],
+  "counts": {
+    "BELOW": 0,
+    "NOT_BELOW": 2,
+    "UNRESOLVED": 1,
+    "HOLD": 0
+  },
+  "scope": "Separate conditional leave-focus-out reviews on the same declared cohort and months. Counts are not independent observations, joint attainability, physical fault diagnosis, or site-level certification. Sufficient focus targets assume unchanged peer bounds. Source declarations and confirmation are analyst-provided."
+}
