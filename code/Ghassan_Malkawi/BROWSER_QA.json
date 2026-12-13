@@ -1,0 +1,15 @@
+{
+  "initial_example_rows": 6,
+  "import_roundtrips": 5,
+  "excel_downloads": 4,
+  "bounded_plan_action_parity": 28,
+  "query_example": "PASS",
+  "one_sided_preview": "PASS",
+  "counter_bounds": "PASS",
+  "gate_and_stale_results": "PASS",
+  "scalar_kernel_random_parity": 80,
+  "mobile_no_page_overflow": "PASS",
+  "network_requests": 0,
+  "javascript_errors": 0,
+  "status": "PASS"
+}

@@ -1,0 +1,7 @@
+System,DC_kWp,Reference_lower_kWh,Reference_upper_kWh,Evaluation_lower_kWh,Evaluation_upper_kWh,Focus,Reference_month,Evaluation_month,Source,Qualified
+PV-1,10,1000,1000,1000,1000,NO,2025-01,2025-02,SYNTHETIC teaching example,YES
+PV-2,10,1000,1000,1000,1000,NO,2025-01,2025-02,SYNTHETIC teaching example,YES
+PV-3,10,1000,1000,1000,1000,NO,2025-01,2025-02,SYNTHETIC teaching example,YES
+PV-4,10,1000,1000,1000,1000,NO,2025-01,2025-02,SYNTHETIC teaching example,YES
+PV-5,10,1000,1000,1000,1000,NO,2025-01,2025-02,SYNTHETIC teaching example,YES
+PV-6,10,900,900,900,,YES,2025-01,2025-02,SYNTHETIC teaching example,YES
